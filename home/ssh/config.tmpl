@@ -3,6 +3,8 @@ LogLevel ERROR
 Host *
   AddKeysToAgent yes
   IdentityAgent ~/.1password/agent.sock
+  {#- On-disk copy of the 1Password key, used when the agent cannot sign because 1Password is locked. #}
+  IdentityFile ~/.ssh/id_ed25519
 
 Host 192.168.*.*
   StrictHostKeyChecking no

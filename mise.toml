@@ -1,9 +1,12 @@
-# `exclude` on symlink-each entries landed in 2026.7.16; older releases ignore it
-# silently and deploy the excluded files.
-min_version = "2026.7.16"
+# `merge` dotfile entries landed in 2026.10.4 (older releases skip them with a
+# warning), and `exclude` on symlink-each entries in 2026.7.16 (older releases
+# ignore it silently and deploy the excluded files).
+min_version = "2026.10.4"
 
 [settings]
 experimental = true
+self_update.auto = true
+tool_update.global_auto = true
 
 # `machine` is defined only in the mise.<machine>.toml overlays (selected via
 # MISE_ENV, pinned once in ~/.config/mise/miserc.toml). Git identity can be
@@ -11,9 +14,6 @@ experimental = true
 [vars]
 git_name = "kwissss"
 git_email = "16555169+kwissss@users.noreply.github.com"
-# Public half of the 1Password-held SSH key; git signs through op-ssh-sign.
-git_signing_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAeg+f29teVEV3+vTMAe0/yDjNgilOb/IF2FDARh1qrI"
-
 # home/config mirrors ~/.config exactly. Template sources live alongside their
 # rendered targets and are kept out of symlink-each by `exclude`.
 [dotfiles]
@@ -24,16 +24,31 @@ git_signing_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAeg+f29teVEV3+vTMAe0/yDj
 "~/.ssh/config" = { source = "~/.dotfiles/home/ssh/config.tmpl", mode = "template" }
 "~/.ssh/allowed_signers" = { source = "~/.dotfiles/home/ssh/allowed_signers", mode = "symlink" }
 "~/.claude/CLAUDE.md" = { source = "~/.dotfiles/home/config/agents/AGENTS.md", mode = "symlink" }
-# Claude Code writes this file itself when settings change via /config, so those
-# edits land in the repo through the symlink and show up as a diff.
-"~/.claude/settings.json" = { source = "~/.dotfiles/home/claude/settings.json", mode = "symlink" }
+# Claude Code rewrites this file when settings change via /config, so merge only
+# the keys in the source; plugins, auto mode and the rest it writes stay per machine.
+"~/.claude/settings.json/shared" = { source = "~/.dotfiles/home/claude/settings.json", merge = true }
 # Each mise.<machine>.toml overlay symlinks only itself into ~/.config/mise.
 "~/.config/mise/config.toml" = { source = "~/.dotfiles/mise.toml", mode = "symlink" }
 
-# Bootstraps fisher and syncs the managed plugin list. Runs after [tools].
+# Deletes the local branches (and their worktrees) whose PR was merged.
+# Runs in the repository it is called from; -n lists without deleting.
+[tasks."git:tidy"]
+description = "Delete local branches and worktrees whose pull request was merged"
+dir = "{{ cwd }}"
+file = "{{ env.HOME }}/.dotfiles/tasks/git-tidy.sh"
+
+# Exports the 1Password SSH key to disk once, so git can sign while 1Password is
+# locked, then bootstraps fisher and syncs the managed plugin list. Runs after
+# [tools].
 [tasks.bootstrap]
 run = '''
 set -eu
+KEY="$HOME/.ssh/id_ed25519"
+if [ ! -f "$KEY" ] && command -v op >/dev/null; then
+    mkdir -p -m 700 "$HOME/.ssh"
+    op read --out-file "$KEY" "op://Personal/id_ed25519/private key?ssh-format=openssh"
+    op read --out-file "$KEY.pub" --file-mode 0644 "op://Personal/id_ed25519/public key"
+fi
 FISH="$(command -v fish || true)"
 [ -n "$FISH" ] || exit 0
 if "$FISH" -c 'functions -q fisher' 2>/dev/null; then

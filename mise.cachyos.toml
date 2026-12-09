@@ -1,25 +1,45 @@
 [vars]
 machine = "cachyos"
 
+# `mise use -g` otherwise writes new tools to ~/.config/mise/config.toml, which
+# is the shared mise.toml.
+[settings]
+write_targets.tools = "~/.config/mise/mise.cachyos.toml"
+
 [dotfiles]
 "~/.config/mise/mise.cachyos.toml" = { source = "~/.dotfiles/mise.cachyos.toml", mode = "symlink" }
+
+# Installs kubectl plugins from the krew index as `krew:<name>` tools. It finds no
+# versions for view-secret (likely its `|+2` block scalar), so view-secret
+# stays a plain `kubectl krew install`.
+[plugins]
+krew = "https://github.com/soupglasses/mise-krew"
 
 # Desktop/system pieces (fish, ghostty, fonts, kubectl, helm, k9s, flux, krew)
 # come from pacman; see README. Global CLI tooling lives here.
 [tools]
-"1password-cli" = "latest"
 actionlint = "latest"
+"aqua:home-operations/flate" = "latest"
+"aqua:mitsuhiko/minijinja" = "latest"
 doggo = "latest"
 go = "latest"
+hk = "latest"
 jq = "latest"
 just = "latest"
+"krew:browse-pvc" = "latest"
+"krew:kopiur" = "latest"
 kubecolor = "latest"
+kubeconform = "latest"
 lefthook = "latest"
 lsd = "latest"
 node = "latest"
+oxfmt = "latest"
 shellcheck = "latest"
 starship = "latest"
 stern = "latest"
 talos = "latest"
+uv = "latest"
 yq = "latest"
+yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
+zizmor = "latest"
 zoxide = "latest"

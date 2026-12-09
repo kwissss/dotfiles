@@ -1,11 +1,12 @@
 [user]
   name = {{ vars.git_name }}
   email = {{ vars.git_email }}
-  signingKey = {{ vars.git_signing_key }}
+  {#- On-disk copy of the 1Password key (exported by the bootstrap task), so
+      commits still sign while 1Password is locked. #}
+  signingKey = {{ env.HOME }}/.ssh/id_ed25519.pub
 [gpg]
   format = ssh
 [gpg "ssh"]
-  program = /opt/1Password/op-ssh-sign
   allowedSignersFile = {{ env.HOME }}/.ssh/allowed_signers
 [format]
   signOff = true
