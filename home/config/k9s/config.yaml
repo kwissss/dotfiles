@@ -11,15 +11,16 @@ k9s:
   ui:
     enableMouse: false
     headless: false
-    logoless: false
+    logoless: true
     crumbsless: false
     splashless: false
-    reactive: false
+    reactive: true
     noIcons: false
     invert: false
     defaultsToFullScreen: false
     useFullGVRTitle: false
-    skin: dracula
+    # skin: dracula
+    skin: transparent
   skipLatestRevCheck: false
   disablePodCounting: false
   shellPod:
