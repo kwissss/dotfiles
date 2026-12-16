@@ -1,2 +1,7 @@
 sync_address = "https://atuin.kris.party"
 enter_accept = false
+
+# Search the current repository's history first; outside a repository,
+# atuin skips the workspace filter and starts with global.
+[search]
+filters = ["workspace", "global", "host", "session", "directory", "session-preload"]
