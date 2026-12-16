@@ -1,5 +1,8 @@
 # Theme config
-theme = Night Owl
+# theme = Night Owl
+background-opacity = 0.6
+background-opacity-cells = true
+background-blur = true
 
 # Fonts
 font-family = FiraCode Nerd Font
@@ -7,8 +10,8 @@ font-size = 14
 font-thicken = true
 
 window-padding-balance = false
-window-padding-x = 10
-window-padding-y = 10,2
+window-padding-x = 25
+window-padding-y = 25
 
 # Application settings
 clipboard-trim-trailing-spaces = true
