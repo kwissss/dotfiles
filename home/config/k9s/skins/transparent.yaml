@@ -5,9 +5,14 @@ k9s:
     bgColor: default
   dialog:
     bgColor: default
+  help:
+    numKeyColor: orchid
   frame:
     title:
       bgColor: default
+      highlightColor: orchid
+    menu:
+      numKeyColor: orchid
   views:
     charts:
       bgColor: default
