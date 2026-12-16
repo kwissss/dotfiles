@@ -14,8 +14,12 @@
   autocrlf = input
   editor = vim
   excludesfile = {{ env.HOME }}/.gitignore_global
+[branch]
+  sort = -committerdate
 [commit]
   gpgsign = true
+[diff]
+  colorMoved = default
 [merge]
   ff = only
 [pull]
