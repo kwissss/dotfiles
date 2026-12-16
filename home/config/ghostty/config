@@ -21,3 +21,13 @@ window-width = 180
 cursor-style = block
 cursor-style-blink = false
 shell-integration-features = no-cursor
+
+# Splits with a tmux-style ctrl+a leader. Escape stands in for `|`, which
+# needs Fn on a 65% keyboard.
+keybind = ctrl+a>minus=new_split:down
+keybind = ctrl+a>escape=new_split:right
+keybind = ctrl+a>arrow_up=goto_split:up
+keybind = ctrl+a>arrow_down=goto_split:down
+keybind = ctrl+a>arrow_left=goto_split:left
+keybind = ctrl+a>arrow_right=goto_split:right
+keybind = ctrl+a>z=toggle_split_zoom
