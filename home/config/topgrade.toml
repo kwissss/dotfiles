@@ -1,2 +1,2 @@
 [misc]
-disable = ["containers", "helm"]
+disable = ["containers", "helm", "self_update"]
