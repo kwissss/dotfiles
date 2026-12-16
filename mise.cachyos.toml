@@ -16,7 +16,8 @@ write_targets.tools = "~/.config/mise/mise.cachyos.toml"
 krew = "https://github.com/soupglasses/mise-krew"
 
 # Desktop/system pieces (fish, ghostty, fonts, kubectl, helm, k9s, flux, krew)
-# come from pacman; see README. Global CLI tooling lives here.
+# and the shell startup tools (starship, zoxide, lsd) come from pacman; see
+# README. Global CLI tooling lives here.
 [tools]
 actionlint = "latest"
 "aqua:home-operations/flate" = "latest"
@@ -31,15 +32,12 @@ just = "latest"
 kubecolor = "latest"
 kubeconform = "latest"
 lefthook = "latest"
-lsd = "latest"
 node = "latest"
 oxfmt = "latest"
 shellcheck = "latest"
-starship = "latest"
 stern = "latest"
 talos = "latest"
 uv = "latest"
 yq = "latest"
 yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
 zizmor = "latest"
-zoxide = "latest"

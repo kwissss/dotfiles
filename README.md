@@ -36,9 +36,8 @@ bootstrap task exports it from 1Password.
 Run these commands on the new machine:
 
 ```bash
-sudo pacman -S --needed fish ghostty ttf-firacode-nerd vim bat kubectl helm k9s flux krew
-paru -S --needed 1password-cli   # From the AUR. It sets the setgid group that the 1Password app needs.
-curl https://mise.run | sh   # Installs mise at ~/.local/bin/mise.
+sudo pacman -S --needed fish ghostty ttf-firacode-nerd vim bat kubectl helm k9s fluxcd krew starship zoxide lsd mise
+paru -S --needed 1password-cli topgrade-bin   # From the AUR. 1password-cli sets the setgid group that the 1Password app needs.
 git clone https://github.com/kwissss/dotfiles ~/.dotfiles
 cd ~/.dotfiles
 mise trust

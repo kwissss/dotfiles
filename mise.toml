@@ -5,7 +5,6 @@ min_version = "2026.10.4"
 
 [settings]
 experimental = true
-self_update.auto = true
 tool_update.global_auto = true
 
 # `machine` is defined only in the mise.<machine>.toml overlays (selected via
