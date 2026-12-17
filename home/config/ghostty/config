@@ -26,8 +26,9 @@ cursor-style-blink = false
 shell-integration-features = no-cursor
 
 # Splits with a tmux-style ctrl+a leader. Escape stands in for `|`, which
-# needs Fn on a 65% keyboard.
-keybind = ctrl+a>minus=new_split:down
+# needs Fn on a 65% keyboard. Named keys are physical US positions: on the
+# Norwegian layout `-` is the US `slash` key, and `minus` is the `+` key.
+keybind = ctrl+a>slash=new_split:down
 keybind = ctrl+a>escape=new_split:right
 keybind = ctrl+a>arrow_up=goto_split:up
 keybind = ctrl+a>arrow_down=goto_split:down
