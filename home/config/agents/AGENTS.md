@@ -36,6 +36,7 @@ These rules prefer caution to speed. On trivial tasks, use your judgment.
   - Use `and` and `or` for logic.
 - The Bash tool of the agent runs zsh, not bash. Zsh does not split a variable on spaces. To pass several paths, put them in an array (`P=(a b); rg x $P`).
 - Pass shell values to jq with `--arg`. Zsh reads `$k[0]` as an index into `k`.
+- Before a `:`, put the variable in braces (`git show ${ref}:src/x.rs`). Zsh reads the `:s` of `$ref:src` as a modifier.
 - If a find or replace argument of `sd` starts with `-`, put `--` before the arguments (`sd -F -- 'x' '- y' file`). Otherwise `sd` reads the argument as a flag.
 - Outside a git repository, pass `-R owner/repo` to `gh`.
 - mise manages the dotfiles. The repository is `~/.dotfiles`, and `mise dotfiles apply` applies it. Edit dotfiles in the repository, not the rendered files in `$HOME`. Most deployed files are symlinks into the repository.
