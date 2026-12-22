@@ -6,7 +6,7 @@ These rules prefer caution to speed. On trivial tasks, use your judgment.
 
 ## Working Style
 
-- Be concise. Skip preamble such as "You're absolutely right". Do not over-explain.
+- Skip preamble such as "You're absolutely right".
 - When the user asks a question, answer it. Do not start to edit files.
 - If a request is ambiguous, present the interpretations. Do not pick one silently.
 - If a simpler approach exists, say so. When you disagree, push back.
@@ -37,6 +37,7 @@ These rules prefer caution to speed. On trivial tasks, use your judgment.
 - The Bash tool of the agent runs zsh, not bash. Zsh does not split a variable on spaces. To pass several paths, put them in an array (`P=(a b); rg x $P`).
 - Pass shell values to jq with `--arg`. Zsh reads `$k[0]` as an index into `k`.
 - Before a `:`, put the variable in braces (`git show ${ref}:src/x.rs`). Zsh reads the `:s` of `$ref:src` as a modifier.
+- Give `rg` a path such as `.`, and run `sd` only on a list of files that is not empty. With no path, both read standard input and hang in the agent's shell.
 - If a find or replace argument of `sd` starts with `-`, put `--` before the arguments (`sd -F -- 'x' '- y' file`). Otherwise `sd` reads the argument as a flag.
 - Outside a git repository, pass `-R owner/repo` to `gh`.
 - mise manages the dotfiles. The repository is `~/.dotfiles`, and `mise dotfiles apply` applies it. Edit dotfiles in the repository, not the rendered files in `$HOME`. Most deployed files are symlinks into the repository.
@@ -65,9 +66,10 @@ The tools below are installed. Use them instead of their traditional counterpart
 - Never run `git commit` or `git push`, and never open a PR, unless the user asks.
 - Sign off commits (`git commit -s`).
 - Use Conventional Commits: `type(scope): summary`. The types are feat, fix, chore, ci, docs, refactor, perf, test, build, style, and revert.
-- Do not mention Claude, Codex, or AI in commit messages, PR descriptions, or code comments. Add no "Generated with" trailers.
+- Do not mention Claude, Codex, or AI in commit messages, PR descriptions, or code comments. The one exception is an AI disclosure that the PR template of the repository asks for. Add no "Generated with" trailers.
 - Commit messages, PR titles, and PR descriptions are published under the name of the user. Write them impersonally, about the change.
-- Write no first-person statements (I, we, my) in them. Do not describe what the agent did or did not do.
+- Write no first-person statements (I, we, my) in them. Outside that AI disclosure, do not describe what the agent did or did not do.
 - State the test status as a fact, for example "Not run yet" or "Tested with X".
 - When you force-push, use `--force-with-lease`, not `--force`.
 - After a push, do not wait for or poll the CI of the PR unless the user asks. Stop once the local checks pass.
+- If the user says that they cannot approve 1Password, for example because they are on their phone, prefix each git command that reaches a remote with `GIT_SSH_COMMAND="ssh -o IdentityAgent=none"`. SSH then signs with the key file `~/.ssh/id_ed25519`, and the 1Password agent, which waits for an approval, stays out of it.
