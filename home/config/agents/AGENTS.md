@@ -69,3 +69,4 @@ The tools below are installed. Use them instead of their traditional counterpart
 - Write no first-person statements (I, we, my) in them. Do not describe what the agent did or did not do.
 - State the test status as a fact, for example "Not run yet" or "Tested with X".
 - When you force-push, use `--force-with-lease`, not `--force`.
+- After a push, do not wait for or poll the CI of the PR unless the user asks. Stop once the local checks pass.
